@@ -16,7 +16,10 @@
 
       # Enable libvirtd
       # https://wiki.nixos.org/wiki/Libvirt
-      virtualisation.libvirtd.enable = true;
+      virtualisation.libvirtd = {
+        enable = true;
+        allowedBridges = [ "virbr0" ];
+      };
 
       # Enable virt-manager
       # https://wiki.nixos.org/wiki/Virt-manager
