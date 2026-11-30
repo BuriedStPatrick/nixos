@@ -63,6 +63,7 @@
       home.packages = with pkgs; [
         kubectl
         kubectx
+        kind
         k9s
         talosctl
         quickemu # https://github.com/quickemu-project/quickemu
