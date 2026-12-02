@@ -78,7 +78,7 @@
         kubectl
         kubectx
         kind
-        helm
+        kubernetes-helm
         k9s
         talosctl
         quickemu # https://github.com/quickemu-project/quickemu
