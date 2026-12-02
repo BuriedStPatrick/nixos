@@ -88,6 +88,8 @@
           {
             home-manager = {
               extraSpecialArgs = { inherit inputs myConfig; };
+              backupFileExtension = "backup";
+              overwriteBackup = true;
 
               users.${myConfig.username} = import ./modules/home-manager;
             };
