@@ -8,6 +8,9 @@
       # Since we're configuring ZSH at system-level, need to modify the aliases at that same level.
       programs.zsh.shellAliases = {
         k = "kubectl";
+        
+        # Run kind commands in the user scope (plays better with Podman's rootless containers)
+        kind = "systemd-run --scope --user -p 'Delegate=yes' kind";
       };
 
       programs.bash.shellAliases = {
@@ -38,6 +41,17 @@
           6443
         ];
       };
+
+      # Required for kind to run node containers in rootless mode
+      # https://kind.sigs.k8s.io/docs/user/rootless/
+      systemd.services."user@".serviceConfig.Delegate = "yes";
+
+      boot.kernelModules = [
+        "ip6_tables"
+        "ip6table_nat"
+        "ip_tables"
+        "iptable_nat"
+      ];
 
       networking.nat = {
         enable = true;

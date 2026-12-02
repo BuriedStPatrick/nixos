@@ -21,6 +21,10 @@
         pkgs.podman-compose
       ];
 
+      environment.variables = {
+        KIND_EXPERIMENTAL_PROVIDER = "podman";
+      };
+
       # Since we're configuring ZSH at system-level, need to modify the aliases at that same level.
       programs.zsh.shellAliases = {
         lazy = "lazydocker";
@@ -32,6 +36,9 @@
     };
 
     homeManagerModules.default = { pkgs, ... }: {
+      # Override the default PID limit in Podman (plays nicer with Kind)
+      xdg.configFile."containers/containers.conf".source = ./containers.conf;
+
       home.packages = with pkgs; [
         lazydocker
       ];
