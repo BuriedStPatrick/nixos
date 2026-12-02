@@ -12,6 +12,8 @@
         # Run kind commands in the user scope (plays better with Podman's rootless containers)
         kind = "systemd-run --scope --user -p 'Delegate=yes' kind";
         kinder = "systemd-run --scope --user -p 'Delegate=yes' kinder";
+        ctlptl = "DOCKER_HOST=unix://$XDG_RUNTIME_DIR/podman/podman.sock ctlptl";
+        podman = "systemd-run --scope --user -p 'Delegate=yes' podman";
       };
 
       programs.bash.shellAliases = {
@@ -83,6 +85,7 @@
         tilt
         k9s
         talosctl
+        ctlptl
         quickemu # https://github.com/quickemu-project/quickemu
       ];
     };

@@ -23,6 +23,7 @@
 
       environment.variables = {
         KIND_EXPERIMENTAL_PROVIDER = "podman";
+        DOCKER_HOST = "unix://$XDG_RUNTIME_DIR/podman/podman.sock";
       };
 
       # Since we're configuring ZSH at system-level, need to modify the aliases at that same level.
