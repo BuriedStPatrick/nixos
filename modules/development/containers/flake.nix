@@ -37,7 +37,7 @@
 
     homeManagerModules.default = { pkgs, ... }: {
       # Override the default PID limit in Podman (plays nicer with Kind)
-      xdg.configFile."containers/containers.conf".source = ./containers.conf;
+      xdg.configFile."containers".source = ./config;
 
       home.packages = with pkgs; [
         lazydocker
