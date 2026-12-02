@@ -80,6 +80,7 @@
         kubectx
         kind
         kubernetes-helm
+        tilt
         k9s
         talosctl
         quickemu # https://github.com/quickemu-project/quickemu
