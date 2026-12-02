@@ -11,6 +11,7 @@
         
         # Run kind commands in the user scope (plays better with Podman's rootless containers)
         kind = "systemd-run --scope --user -p 'Delegate=yes' kind";
+        kinder = "systemd-run --scope --user -p 'Delegate=yes' kinder";
       };
 
       programs.bash.shellAliases = {
