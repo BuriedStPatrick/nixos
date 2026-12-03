@@ -51,11 +51,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795514145,
-        "narHash": "sha256-6x803A/iPdwVlTPaI+psNdJd742aF0mwnaAsIUvopko=",
+        "lastModified": 1796256779,
+        "narHash": "sha256-PSI8dEy3nFFSEYoKoaME5jfjMnPYrvjdFxTtV7QAWGY=",
         "owner": "bury-os",
         "repo": "bury-hyprland",
-        "rev": "3e71659315a0320b9bc2360a3396dc6af62eccea",
+        "rev": "0b2b45a874a4e366a654e16e243beef4ab14a10f",
         "type": "github"
       },
       "original": {
@@ -75,11 +75,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795514212,
-        "narHash": "sha256-ea0PQtiSh9/bMd/+lgitVNg9Xr/QEtGDnfcy0plX6R0=",
+        "lastModified": 1796257071,
+        "narHash": "sha256-QvbV3RY79Zf7MRKe4qZIo24Ichp+SnO9iZfHmNvTzDc=",
         "owner": "bury-os",
         "repo": "bury-os",
-        "rev": "d0997efb01afa9d8475befe7f0ea68f93d841cc7",
+        "rev": "e4c08ae39c9a00188b19be6fcd0accd5d3993e7d",
         "type": "github"
       },
       "original": {

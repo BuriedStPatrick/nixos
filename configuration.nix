@@ -141,8 +141,9 @@
     nixedit = "nvim ~/nixos/configuration.nix";
     nixclean = "sudo nix-collect-garbage -d";
     nixupgrade = ''
-      sudo nix flake update --flake ~/nixos/#nixos --option access-tokens "github.com=$(gh auth token)" && \
-      sudo nix flake update --flake ~/nixos/modules/development/#nixos --option access-tokens "github.com=$(gh auth token)"
+      cd ~/nixos && \
+      sudo nix flake update --option access-tokens "github.com=$(gh auth token)" && \
+      cd -
     '';
   };
 
