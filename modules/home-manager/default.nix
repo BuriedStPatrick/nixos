@@ -12,6 +12,7 @@
   imports = [
     inputs.terminal.homeManagerModules.default
     inputs.development.homeManagerModules.default
+    # inputs.daw.homeManagerModules.default
     inputs.bury-os.homeManagerModules.default
   ];
 
