@@ -6,14 +6,13 @@
 
 {
   imports = [
-    ./hosts/thinkpad/hardware-configuration.nix
+    ./hosts/bladestealth/hardware-configuration.nix
   ];
 
   # Use the systemd-boot EFI boot loader.
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 
-  boot.initrd.luks.devices."luks-fd74d282-0ce1-4bcb-8a6d-5becc95fb456".device = "/dev/disk/by-uuid/fd74d282-0ce1-4bcb-8a6d-5becc95fb456";
   networking.hostName = "nixos"; # Define your hostname.
   # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
 

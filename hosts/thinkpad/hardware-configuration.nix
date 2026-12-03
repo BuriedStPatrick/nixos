@@ -12,6 +12,7 @@
   boot.initrd.kernelModules = [ ];
   boot.kernelModules = [ "kvm-intel" ];
   boot.extraModulePackages = [ ];
+  boot.initrd.luks.devices."luks-fd74d282-0ce1-4bcb-8a6d-5becc95fb456".device = "/dev/disk/by-uuid/fd74d282-0ce1-4bcb-8a6d-5becc95fb456";
 
   fileSystems."/" =
     { device = "/dev/mapper/luks-477307c7-e191-4b23-bf36-9c5ed2cb40c2";
