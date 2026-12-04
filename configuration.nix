@@ -6,7 +6,7 @@
 
 {
   imports = [
-    ./hosts/bladestealth/hardware-configuration.nix
+    ./hosts/thinkpad/hardware-configuration.nix
   ];
 
   # Use the systemd-boot EFI boot loader.
