@@ -1,0 +1,8 @@
+keys:
+  - &patrick age17twswxl2mg6dwuuzn0txyg54545xn7quetg474249r89wpxj9dvqgrhlqn
+
+creation_rules:
+  - path_regex: modules/google-drive/secrets/.*\.yaml$
+    key_groups:
+      - age:
+        - *patrick

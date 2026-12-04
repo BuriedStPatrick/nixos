@@ -280,6 +280,22 @@
         "development"
       ]
     },
+    "google-drive": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "path": "./modules/google-drive",
+        "type": "path"
+      },
+      "original": {
+        "path": "./modules/google-drive",
+        "type": "path"
+      },
+      "parent": []
+    },
     "home-manager": {
       "inputs": {
         "nixpkgs": [
@@ -921,12 +937,34 @@
       "inputs": {
         "bury-os": "bury-os",
         "development": "development",
+        "google-drive": "google-drive",
         "home-manager": "home-manager",
         "keymapp": "keymapp",
         "nixpkgs": "nixpkgs_2",
         "nvf": "nvf",
         "reaper-flake": "reaper-flake",
+        "sops-nix": "sops-nix",
         "terminal": "terminal"
+      }
+    },
+    "sops-nix": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796303628,
+        "narHash": "sha256-iTiR9jR4eQz71CPCpaVSbSRzKqRfwcEDDriQ+GNHLio=",
+        "owner": "Mic92",
+        "repo": "sops-nix",
+        "rev": "d797e27c9d03344ffafabb8552549441517b04df",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Mic92",
+        "repo": "sops-nix",
+        "type": "github"
       }
     },
     "systems": {

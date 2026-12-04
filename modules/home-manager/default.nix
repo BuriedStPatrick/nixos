@@ -12,8 +12,8 @@
   imports = [
     inputs.terminal.homeManagerModules.default
     inputs.development.homeManagerModules.default
-    # inputs.daw.homeManagerModules.default
     inputs.bury-os.homeManagerModules.default
+    inputs.google-drive.homeManagerModules.default
   ];
 
   home.packages = with pkgs; [
@@ -23,4 +23,13 @@
     yq-go
     jq
   ];
+
+  sops.age.keyFile =
+    "${myConfig.homeDirectory}/.config/sops/age/keys.txt";
+
+  services.google-drive = {
+    enable = true;
+    mountPoint = "${myConfig.homeDirectory}/GDrive";
+    cacheSize = "25G";
+  };
 }

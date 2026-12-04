@@ -27,10 +27,20 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    google-drive = {
+      url = "path:./modules/google-drive";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # daw = {
     #   url = "path:./modules/daw";
     #   inputs.nixpkgs.follows = "nixpkgs";
     # };
+
+    sops-nix = {
+      url = "github:Mic92/sops-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
     reaper-flake = {
       url = "github:9Prestidigitator/reaper-flake";
@@ -57,7 +67,8 @@
     keymapp,
     terminal,
     development,
-    #    reaper-flake,
+    google-drive,
+    sops-nix,
     ... } @inputs :
     let
       system = "x86_64-linux";
@@ -91,9 +102,9 @@
 
         modules = [
           ./configuration.nix
+          google-drive.nixosModules.default
           terminal.nixosModules.default
           development.nixosModules.default
-          # daw.nixosModules.default
           keymapp.nixosModules.default
           bury-os.nixosModules.default
           home-manager.nixosModules.home-manager
@@ -103,34 +114,9 @@
               backupFileExtension = "backup";
               overwriteBackup = true;
 
-              # modules = [
-              #   reaper-flake.homeModules.reaper
-              #   ({ ... }: 
-              #   {
-              #     programs.reaper = {
-              #       enable = true;
-              #
-              #       extensions = {
-              #         reapack.enable = true;
-              #         sws = {
-              #           enable = true;
-              #           colors = [
-              #             "#F5E0E6"
-              #             "#F2CDCD"
-              #             "#F5C2E7"
-              #             "#CBA6F7"
-              #           ];
-              #         };
-              #       };
-              #
-              #       preferences = {
-              #         general.startupSettings.showSplashScreenOnStartup = false;
-              #         project.trackSendDefaults.trackVolumeFaderGain = -10.0;
-              #         plugIns.reascript.python.enable = true;
-              #       };
-              #     };
-              #   })
-              # ];
+              sharedModules = [
+                sops-nix.homeManagerModules.sops
+              ];
 
               users.${myConfig.username} = import ./modules/home-manager;
             };
