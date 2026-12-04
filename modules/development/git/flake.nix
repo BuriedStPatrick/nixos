@@ -14,6 +14,7 @@
 
         settings = {
           init.defaultBranch = "main";
+
           user = {
             name = "Patrick Christensen";
             email = "patrick@pat.gg";

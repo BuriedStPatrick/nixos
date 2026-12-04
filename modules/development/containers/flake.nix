@@ -5,25 +5,16 @@
 
   outputs = { self, nixpkgs, ... }: {
     nixosModules.default = { pkgs, ... }: {
-      virtualisation.podman = {
+      virtualisation.docker = {
         enable = true;
-        # Enables symlink from docker => podman for CLI commands
-        dockerCompat = true;
+        storageDriver = "btrfs";
 
-        # Enables symlink from /var/run/docker.sock => /run/podman/podman.sock
-        dockerSocket.enable = true;
+        rootless = {
+          enable = true;
 
-        # Required so that containers under podman-compose can talk to each other.
-        defaultNetwork.settings.dns_enabled = true;
-      };
-
-      environment.systemPackages = [
-        pkgs.podman-compose
-      ];
-
-      environment.variables = {
-        KIND_EXPERIMENTAL_PROVIDER = "podman";
-        DOCKER_HOST = "unix://$XDG_RUNTIME_DIR/podman/podman.sock";
+          # Sets the DOCKER_HOST env var to the rootless socket instead
+          setSocketVariable = true;
+        };
       };
 
       # Since we're configuring ZSH at system-level, need to modify the aliases at that same level.
@@ -37,11 +28,9 @@
     };
 
     homeManagerModules.default = { pkgs, ... }: {
-      # Override the default PID limit in Podman (plays nicer with Kind)
-      xdg.configFile."containers".source = ./config;
-
       home.packages = with pkgs; [
         lazydocker
+        docker-compose
       ];
     };
   };

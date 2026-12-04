@@ -110,7 +110,6 @@
     extraGroups = [
       "networkmanager"
       "wheel"
-      "podman"
       "input"
       "audio"
       "video"

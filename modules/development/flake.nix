@@ -12,27 +12,17 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    kinder = {
-      url = "path:./kinder";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     git = {
       url = "path:./git";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
 
-  outputs = { self, containers, nixpkgs, kubernetes, kinder, git, ... }: {
+  outputs = { self, containers, nixpkgs, kubernetes, git, ... }: {
     nixosModules.default = { pkgs, ... }: {
       imports = [
         containers.nixosModules.default
         kubernetes.nixosModules.default
-        {
-          environment.systemPackages = [
-            kinder.packages.${pkgs.system}.default
-          ];
-        }
       ];
     };
 

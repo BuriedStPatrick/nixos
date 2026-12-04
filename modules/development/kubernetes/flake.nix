@@ -9,11 +9,10 @@
       programs.zsh.shellAliases = {
         k = "kubectl";
         
-        # Run kind commands in the user scope (plays better with Podman's rootless containers)
+        # Run cluster commands in the user scope (plays better with rootless containers)
         kind = "systemd-run --scope --user -p 'Delegate=yes' kind";
         kinder = "systemd-run --scope --user -p 'Delegate=yes' kinder";
-        ctlptl = "DOCKER_HOST=unix://$XDG_RUNTIME_DIR/podman/podman.sock ctlptl";
-        podman = "systemd-run --scope --user -p 'Delegate=yes' podman";
+        ctlptl = "systemd-run --scope --user -p 'Delegate=yes' ctlptl";
       };
 
       programs.bash.shellAliases = {
@@ -33,6 +32,11 @@
 
       # Trust virbr0 used by libvirt > dnsmasq for DNS and DHCP
       networking.firewall.trustedInterfaces = [ "virbr0" ];
+
+      # Enable local registry at http://registry:5000
+      networking.extraHosts = ''
+        127.0.0.1 registry
+      '';
 
       networking.firewall.interfaces.virbr0 = {
         allowedUDPPorts = [

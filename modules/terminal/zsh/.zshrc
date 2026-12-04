@@ -114,9 +114,4 @@ elif command -v codium 2>&1 >/dev/null; then
   alias code='codium --enable-features=UseOzonePlatform,WaylandWindowDecorations --ozone-platform=wayland'
 fi
 
-# Podman testcontainers support
-start_test_container_support() {
-  podman system service --time=0 &
-}
-
 if [ -e /home/patrick/.nix-profile/etc/profile.d/nix.sh ]; then . /home/patrick/.nix-profile/etc/profile.d/nix.sh; fi # added by Nix installer
