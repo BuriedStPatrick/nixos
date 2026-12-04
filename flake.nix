@@ -56,6 +56,11 @@
       url = "github:bury-os/bury-os";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    secureboot = {
+      url = "path:./modules/secureboot";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = {
@@ -69,6 +74,7 @@
     development,
     google-drive,
     sops-nix,
+    secureboot,
     ... } @inputs :
     let
       system = "x86_64-linux";
@@ -103,6 +109,7 @@
         modules = [
           ./configuration.nix
           google-drive.nixosModules.default
+          secureboot.nixosModules.default
           terminal.nixosModules.default
           development.nixosModules.default
           keymapp.nixosModules.default
