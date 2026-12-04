@@ -6,6 +6,9 @@
   outputs = { self, nixpkgs, ... }: {
 
     nixosModules.default = { pkgs, ...}: {
+      # Add legacy group for Moonlander flashing support
+      users.groups.plugdev = {};
+
       environment.systemPackages = with pkgs; [
         keymapp
       ];
