@@ -11,7 +11,6 @@
         
         # Run cluster commands in the user scope (plays better with rootless containers)
         kind = "systemd-run --scope --user -p 'Delegate=yes' kind";
-        kinder = "systemd-run --scope --user -p 'Delegate=yes' kinder";
         ctlptl = "systemd-run --scope --user -p 'Delegate=yes' ctlptl";
       };
 
