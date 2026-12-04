@@ -28,7 +28,7 @@
     "${myConfig.homeDirectory}/.config/sops/age/keys.txt";
 
   services.google-drive = {
-    enable = true;
+    enable = false;
     mountPoint = "${myConfig.homeDirectory}/GDrive";
     cacheSize = "25G";
   };
