@@ -2,7 +2,7 @@
 
 {
   imports = [
-    ./hosts/thinkpad/hardware-configuration.nix
+    ./hardware-configuration.nix
   ];
 
   # Use the systemd-boot EFI boot loader.
@@ -112,8 +112,8 @@
   ];
 
   environment.shellAliases = {
-    nixbuild = ''sudo nixos-rebuild switch --flake ~/nixos/#nixos --option access-tokens "github.com=$(gh auth token)"'';
-    nixedit = "nvim ~/nixos/configuration.nix";
+    nixbuild = ''sudo nixos-rebuild switch --flake ~/nixos/#thinkpad --option access-tokens "github.com=$(gh auth token)"'';
+    nixedit = "nvim ~/nixos/flake.nix";
     nixclean = "sudo nix-collect-garbage -d";
     nixupgrade = ''
       cd ~/nixos && \

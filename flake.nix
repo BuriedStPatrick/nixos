@@ -96,7 +96,7 @@
           ;
         };
     in {
-      nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
+      nixosConfigurations.bladestealth = nixpkgs.lib.nixosSystem {
         inherit system;
 
         specialArgs = {
@@ -107,8 +107,53 @@
           };
 
         modules = [
-          ./configuration.nix
+          ./hosts/bladestealth/configuration.nix
           google-drive.nixosModules.default
+          terminal.nixosModules.default
+          development.nixosModules.default
+          bury-os.nixosModules.default
+          home-manager.nixosModules.home-manager
+          {
+            home-manager = {
+              extraSpecialArgs = { inherit inputs myConfig; };
+              backupFileExtension = "backup";
+              overwriteBackup = true;
+
+              sharedModules = [
+                sops-nix.homeManagerModules.sops
+              ];
+
+              users.${myConfig.username} = import ./modules/home-manager;
+            };
+          }
+          {
+            services.blueman.enable = true;
+          }
+          {
+            environment.systemPackages = [
+              nvf.packages."${system}".default
+            ];
+
+            environment.variables = {
+              EDITOR = "nvim";
+              VISUAL = "nvim";
+            };
+          }
+        ];
+      };
+
+      nixosConfigurations.thinkpad = nixpkgs.lib.nixosSystem {
+        inherit system;
+
+        specialArgs = {
+          inherit
+            inputs
+            myConfig
+            ;
+          };
+
+        modules = [
+          ./hosts/thinkpad/configuration.nix
           secureboot.nixosModules.default
           terminal.nixosModules.default
           development.nixosModules.default
