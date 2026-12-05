@@ -23,13 +23,14 @@ Obviously don't use this repo for more than inspiration for your own setup. I'm 
 
 ```bash
 # First time, assume this repo is at ~/nixos
-sudo nixos-rebuild switch --flake ${HOME}/nixos#nixos
+# Pick either 'bladestealth' or 'thinkpad' as HOST
+sudo nixos-rebuild switch --flake ${HOME}/nixos#<HOST>
 
 # Consecutive builds
 nixbuild
 ```
 
-## Edit config
+## Edit flake
 
 ```bash
 nixedit
