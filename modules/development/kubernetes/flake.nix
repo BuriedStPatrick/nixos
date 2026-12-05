@@ -75,6 +75,7 @@
     homeManagerModules.default = { pkgs, ... }: {
       # Wayland fix for virt-manager
       home.pointerCursor = {
+        enable = true;
         gtk.enable = true;
         package = pkgs.vanilla-dmz;
         name = "Vanilla-DMZ";

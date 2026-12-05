@@ -115,7 +115,7 @@
     nixbuild = ''sudo nixos-rebuild switch --flake ~/nixos/#thinkpad --option access-tokens "github.com=$(gh auth token)"'';
     nixedit = "nvim ~/nixos/flake.nix";
     nixclean = "sudo nix-collect-garbage -d";
-    nixupgrade = ''
+    nixupdate = ''
       cd ~/nixos && \
       nix flake update --option access-tokens "github.com=$(gh auth token)" && \
       cd - > /dev/null

@@ -3,7 +3,7 @@
 
   inputs = {
     nixpkgs = {
-      url = "github:NixOS/nixpkgs/nixos-26.05";
+      url = "github:NixOS/nixpkgs/nixos-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -48,7 +48,7 @@
     };
 
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -83,8 +83,8 @@
       hostname = "nixos";
       homeDirectory = "/home/${username}";
 
-      systemStateVersion = "26.05";
-      homeStateVersion = "26.05";
+      systemStateVersion = "26.11";
+      homeStateVersion = "26.11";
 
       myConfig = {
         inherit
