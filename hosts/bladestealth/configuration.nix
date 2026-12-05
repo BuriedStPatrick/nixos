@@ -75,7 +75,6 @@
     alsa.enable = true;
     alsa.support32Bit = true;
     pulse.enable = true;
-    jack.enable = true;
  };
   
   # Define a user account. Don't forget to set a password with ‘passwd’.
@@ -109,6 +108,7 @@
   environment.systemPackages = with pkgs; [
     vim
     wget
+    pipewire.jack
   ];
 
   environment.shellAliases = {
