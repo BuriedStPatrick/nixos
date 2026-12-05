@@ -123,7 +123,19 @@
                 sops-nix.homeManagerModules.sops
               ];
 
-              users.${myConfig.username} = import ./modules/home-manager;
+              users.${myConfig.username} = {
+                sops.age.keyFile = "${myConfig.homeDirectory}/.config/sops/age/keys.txt";
+
+                services.google-drive = {
+                  enable = true;
+                  mountPoint = "${myConfig.homeDirectory}/GDrive";
+                  cacheSize = "25G";
+                };
+
+                imports = [
+                  ./modules/home-manager
+                ];
+              };
             };
           }
           {
@@ -170,7 +182,11 @@
                 sops-nix.homeManagerModules.sops
               ];
 
-              users.${myConfig.username} = import ./modules/home-manager;
+              users.${myConfig.username} = {
+                imports = [
+                  ./modules/home-manager
+                ];
+              };
             };
           }
           {

@@ -23,13 +23,4 @@
     yq-go
     jq
   ];
-
-  sops.age.keyFile =
-    "${myConfig.homeDirectory}/.config/sops/age/keys.txt";
-
-  services.google-drive = {
-    enable = false;
-    mountPoint = "${myConfig.homeDirectory}/GDrive";
-    cacheSize = "25G";
-  };
 }
