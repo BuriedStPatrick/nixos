@@ -90,6 +90,7 @@
         k9s
         talosctl
         ctlptl
+        python3
         quickemu # https://github.com/quickemu-project/quickemu
       ];
     };
