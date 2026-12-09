@@ -115,3 +115,4 @@ elif command -v codium 2>&1 >/dev/null; then
 fi
 
 if [ -e /home/patrick/.nix-profile/etc/profile.d/nix.sh ]; then . /home/patrick/.nix-profile/etc/profile.d/nix.sh; fi # added by Nix installer
+if [ -e /home/patrick/.nix-profile/etc/profile.d/hm-session-vars.sh ]; then . /home/patrick/.nix-profile/etc/profile.d/hm-session-vars.sh; fi # load home-manager session vars
