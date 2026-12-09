@@ -123,6 +123,64 @@
           bury-os.nixosModules.default
           home-manager.nixosModules.home-manager
           {
+            home-manager = {
+              extraSpecialArgs = { inherit inputs myConfig; };
+              backupFileExtension = "backup";
+              overwriteBackup = true;
+
+              sharedModules = [
+                sops-nix.homeManagerModules.sops
+              ];
+
+              users.${myConfig.username} = {
+                sops.age.keyFile = "${myConfig.homeDirectory}/.config/sops/age/keys.txt";
+
+                services.google-drive = {
+                  enable = true;
+                  mountPoint = "${myConfig.homeDirectory}/GDrive";
+                  cacheSize = "25G";
+                };
+
+                imports = [
+                  ./modules/home-manager
+                ];
+              };
+            };
+          }
+          {
+            services.blueman.enable = true;
+          }
+          {
+            environment.systemPackages = [
+              nvf.packages."${system}".default
+            ];
+
+            environment.variables = {
+              EDITOR = "nvim";
+              VISUAL = "nvim";
+            };
+          }
+        ];
+      };
+
+      nixosConfigurations.desktop = nixpkgs.lib.nixosSystem {
+        inherit system;
+
+        specialArgs = {
+          inherit
+            inputs
+            myConfig
+            ;
+          };
+
+        modules = [
+          ./hosts/desktop
+          google-drive.nixosModules.default
+          terminal.nixosModules.default
+          development.nixosModules.default
+          bury-os.nixosModules.default
+          home-manager.nixosModules.home-manager
+          {
             musnix = {
               enable = true;
               kernel.realtime = true;
