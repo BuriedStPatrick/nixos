@@ -7,7 +7,7 @@
     nixosModules.default = { pkgs, ... }: {
     };
 
-    homeManagerModules.default = { pkgs, ... }:
+    homeManagerModules.default = { pkgs, config, ... }:
     let 
       dotnet-sdk = pkgs.dotnet-sdk_10;
       dotnet-runtime = pkgs.dotnet-runtime_10;
@@ -18,7 +18,7 @@
 
       home.sessionPath = [
         "${dotnet-sdk}/share/dotnet"
-        "${dotnet-sdk}/share/dotnet/tools"
+        "${config.home.homeDirectory}/.dotnet/tools"
       ];
 
       home.packages = with pkgs; [
