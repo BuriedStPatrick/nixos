@@ -14,7 +14,14 @@
       users.defaultUserShell = pkgs.zsh;
     };
 
-    homeManagerModules.default = { pkgs, ... }: {
+    homeManagerModules.default = { pkgs, ... }:
+    let
+      # inherit (lib) mkIf isDerivation;
+      # inherit (builtins) filter attrValues;
+      azure-cli = pkgs.azure-cli.withExtensions [
+        pkgs.azure-cli-extensions.azure-devops
+      ];
+    in {
       xdg.configFile."zsh".source = ./zsh/config;
       home.file.".zshrc".source = ./zsh/.zshrc;
 

@@ -16,13 +16,19 @@
       url = "path:./git";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    dotnet = {
+      url = "path:./dotnet";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
-  outputs = { self, containers, nixpkgs, kubernetes, git, ... }: {
+  outputs = { self, containers, nixpkgs, kubernetes, git, dotnet, ... }: {
     nixosModules.default = { pkgs, ... }: {
       imports = [
         containers.nixosModules.default
         kubernetes.nixosModules.default
+        dotnet.nixosModules.default
       ];
     };
 
@@ -31,6 +37,7 @@
         containers.homeManagerModules.default
         kubernetes.homeManagerModules.default
         git.homeManagerModules.default
+        dotnet.homeManagerModules.default
       ];
     };
   };
