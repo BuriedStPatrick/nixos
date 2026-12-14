@@ -30,6 +30,13 @@ sudo nixos-rebuild switch --flake ${HOME}/nixos#<HOST>
 nixbuild
 ```
 
+## Update system
+
+```bash
+# Updates the flake. Remember to nixbuild afterwards to apply changes.
+nixupdate
+```
+
 ## Edit flake
 
 ```bash
