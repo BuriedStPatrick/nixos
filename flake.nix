@@ -61,6 +61,11 @@
       url = "path:./modules/secureboot";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    musnix = {
+      url = "github:musnix/musnix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = {
@@ -75,6 +80,7 @@
     google-drive,
     sops-nix,
     secureboot,
+    musnix,
     ... } @inputs :
     let
       system = "x86_64-linux";
@@ -85,6 +91,7 @@
 
       systemStateVersion = "26.11";
       homeStateVersion = "26.11";
+      pkgs = import nixpkgs { inherit system; };
 
       myConfig = {
         inherit
@@ -99,6 +106,7 @@
       nixosConfigurations.bladestealth = nixpkgs.lib.nixosSystem {
         inherit system;
 
+
         specialArgs = {
           inherit
             inputs
@@ -107,13 +115,25 @@
           };
 
         modules = [
-          ./hosts/bladestealth/configuration.nix
+          ./hosts/bladestealth
+          musnix.nixosModules.musnix
           google-drive.nixosModules.default
           terminal.nixosModules.default
           development.nixosModules.default
           bury-os.nixosModules.default
           home-manager.nixosModules.home-manager
           {
+            musnix = {
+              enable = true;
+              kernel.realtime = true;
+              kernel.packages = pkgs.linuxPackages;
+            };
+
+            environment.systemPackages = [
+              pkgs.msr-tools
+              pkgs.linuxKernel.packages.linux_6_18.turbostat
+            ];
+
             home-manager = {
               extraSpecialArgs = { inherit inputs myConfig; };
               backupFileExtension = "backup";
@@ -165,7 +185,7 @@
           };
 
         modules = [
-          ./hosts/thinkpad/configuration.nix
+          ./hosts/thinkpad
           secureboot.nixosModules.default
           terminal.nixosModules.default
           development.nixosModules.default
