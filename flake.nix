@@ -125,8 +125,8 @@
           {
             musnix = {
               enable = true;
-              kernel.realtime = true;
-              kernel.packages = pkgs.linuxPackages;
+              # kernel.realtime = true;
+              # kernel.packages = pkgs.linuxPackages;
             };
 
             environment.systemPackages = [
