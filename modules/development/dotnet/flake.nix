@@ -5,9 +5,19 @@
 
   outputs = { self, nixpkgs, ... }: {
     nixosModules.default = { pkgs, ... }: {
+      # Rider pulls in a local .NET SDK which will always be behind the officially distributed one.
+      # The .NET SDK most likely also has vulnerabilities which is why the build will refuse to run.
+      # This allows Rider to install even though it is flagged as vulnerable.
+      nixpkgs.config.permittedInsecurePackages = [
+        "rider-2026.2.4"
+      ];
+
+      environment.systemPackages = [
+        pkgs.rider
+      ];
     };
 
-    homeManagerModules.default = { pkgs, config, ... }:
+    homeManagerModules.default = { pkgs, system, config, ... }:
     let 
       dotnet-sdk = pkgs.dotnet-sdk_10;
       dotnet-runtime = pkgs.dotnet-runtime_10;
