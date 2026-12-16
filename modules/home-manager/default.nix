@@ -17,7 +17,7 @@
   ];
 
   home.packages = with pkgs; [
-    vscodium
+    vscode
     discord
     brave # backup browser
     yq-go
